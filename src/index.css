@@ -1,13 +1,24 @@
-body {
+* {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Georgia', 'Garamond', serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, #f9f3eb 0%, #f5e6d3 50%, #f9f3eb 100%);
+  background-attachment: fixed;
+  color: #3d2817;
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family: 'Courier New', monospace;
+  background: linear-gradient(135deg, #ebe1d1 0%, #e0d0bb 100%);
+  padding: 3px 8px;
+  border-radius: 4px;
+  color: #5c4033;
+  border-left: 3px solid #c9a961;
 }
+

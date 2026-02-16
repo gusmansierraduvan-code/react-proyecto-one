@@ -1,0 +1,143 @@
+/* Header.css - Clásico Elegante con Animaciones */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-15px) rotate(2deg);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        filter: drop-shadow(0 8px 20px rgba(201, 169, 97, 0.2));
+    }
+    50% {
+        filter: drop-shadow(0 10px 30px rgba(201, 169, 97, 0.4));
+    }
+}
+
+.header {
+    position: relative;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3.5rem 2rem;
+    background: linear-gradient(180deg, #f5e6d3 0%, #f9f3eb 100%);
+    color: #3d2817;
+    border-bottom: 3px solid #c9a961;
+    box-shadow: 0 10px 30px rgba(139, 111, 71, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    overflow: hidden;
+    animation: fadeInDown 0.8s ease-out;
+}
+
+/* Elementos decorativos */
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 100px;
+    background: linear-gradient(180deg, rgba(201, 169, 97, 0.05) 0%, transparent 100%);
+    pointer-events: none;
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 10px,
+        rgba(201, 169, 97, 0.1) 10px,
+        rgba(201, 169, 97, 0.1) 20px
+    );
+}
+
+.header img {
+    height: 110px;
+    margin-bottom: 1.5rem;
+    object-fit: contain;
+    opacity: 0.95;
+    animation: float 4s ease-in-out infinite, glow 4s ease-in-out infinite;
+    transition: transform 0.4s ease, filter 0.4s ease;
+    filter: drop-shadow(0 8px 20px rgba(139, 111, 71, 0.2));
+    z-index: 2;
+}
+
+.header img:hover {
+    transform: scale(1.08);
+}
+
+.header h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin: 0;
+    color: #3d2817;
+    font-family: 'Georgia', serif;
+    text-shadow: 2px 2px 4px rgba(139, 111, 71, 0.1);
+    z-index: 2;
+    animation: fadeInDown 1s ease-out 0.2s backwards;
+}
+
+.header h2 {
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    font-weight: 400;
+    color: #6b5344;
+    max-width: 700px;
+    letter-spacing: 1.5px;
+    margin-top: 1rem;
+    margin-bottom: 0;
+    font-style: italic;
+    z-index: 2;
+    animation: fadeInDown 1s ease-out 0.4s backwards;
+}
+
+/* Puntos decorativos */
+.header::before ~ .decorative-dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: #c9a961;
+    border-radius: 50%;
+    opacity: 0.3;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .header {
+        min-height: 300px;
+        padding: 2.5rem 1.5rem;
+    }
+    .header img {
+        height: 80px;
+        margin-bottom: 1rem;
+    }
+    .header h1 {
+        font-size: 1.8rem;
+    }
+    .header h2 {
+        font-size: 0.95rem;
+        margin-top: 0.8rem;
+    }
+}
